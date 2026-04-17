@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Morning Brief — Friday, April 17, 2026</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMjU2M2ViIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzdjM2FlZCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0idXJsKCNnKSIvPgogIDx0ZXh0IHg9IjE2IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIj5haTwvdGV4dD4KICA8Y2lyY2xlIGN4PSI2IiBjeT0iNiIgcj0iMiIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjQpIi8+CiAgPGNpcmNsZSBjeD0iMjYiIGN5PSI2IiByPSIxLjUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4zKSIvPgogIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjYiIHI9IjIiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC40KSIvPgogIDxsaW5lIHgxPSI2IiB5MT0iNiIgeDI9IjEyIiB5Mj0iMTIiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjI1KSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPGxpbmUgeDE9IjI2IiB5MT0iNiIgeDI9IjIwIiB5Mj0iMTIiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjI1KSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPGxpbmUgeDE9IjI2IiB5MT0iMjYiIHgyPSIyMCIgeTI9IjIwIiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC4yNSkiIHN0cm9rZS13aWR0aD0iMSIvPgo8L3N2Zz4=">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #f8f7f4;
+        color: #1a1a1a;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 48px 48px 64px;
+    }
+
+    /* Header */
+    .header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 0;
+        padding-bottom: 24px;
+        border-bottom: 2px solid #111;
+    }
+
+    .header-left {
+        display: flex;
+        align-items: baseline;
+        gap: 24px;
+    }
+
+    .header-label {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: #fff;
+        background: #111;
+        padding: 4px 10px;
+        border-radius: 3px;
+        position: relative;
+        top: -2px;
+    }
+
+    .header h1 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 1;
+        color: #111;
+    }
+
+    .header-date {
+        font-size: 14px;
+        color: #888;
+        font-weight: 400;
+        white-space: nowrap;
+    }
+
+    .header-date span {
+        color: #555;
+        font-weight: 500;
+    }
+
+    /* Tabs */
+    .tabs {
+        display: flex;
+        gap: 0;
+        margin-top: 0;
+        margin-bottom: 32px;
+        border-bottom: 1px solid #e0ddd8;
+    }
+
+    .tab {
+        padding: 14px 28px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: #999;
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        transition: all 0.2s ease;
+        user-select: none;
+    }
+
+    .tab:hover {
+        color: #555;
+    }
+
+    .tab.active {
+        color: #111;
+        border-bottom-color: #111;
+    }
+
+    .tab .tab-count {
+        font-size: 11px;
+        font-weight: 500;
+        color: #bbb;
+        margin-left: 6px;
+    }
+
+    .tab.active .tab-count {
+        color: #888;
+    }
+
+    /* Tab content */
+    .tab-content {
+        display: none;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+
+    /* Two-column layout */
+    .columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 56px;
+    }
+
+    .column {
+        min-width: 0;
+    }
+
+    .column:first-child {
+        border-right: 1px solid #e0ddd8;
+        padding-right: 56px;
+    }
+
+    /* Cards */
+    .card {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 20px 0;
+        border-bottom: 1px solid #ebe9e4;
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.2s ease;
+    }
+
+    .column .card:first-child {
+        padding-top: 0;
+    }
+
+    .column .card:last-child {
+        border-bottom: none;
+    }
+
+    .card:hover {
+        padding-left: 6px;
+    }
+
+    .card:hover h2 {
+        color: #2563eb;
+    }
+
+    .card:hover .card-arrow {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .card-rank {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: #e0ddd8;
+        min-width: 40px;
+        padding-top: 0;
+        line-height: 1;
+    }
+
+    .card-body {
+        flex: 1;
+    }
+
+    .card-body h2 {
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 1.4;
+        margin-bottom: 6px;
+        transition: color 0.2s;
+        color: #1a1a1a;
+    }
+
+    .card-body .desc {
+        font-size: 13px;
+        line-height: 1.5;
+        color: #777;
+        margin-bottom: 8px;
+    }
+
+    .meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .source {
+        font-size: 11px;
+        font-weight: 600;
+        color: #aaa;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+    }
+
+    .card-arrow {
+        color: #ccc;
+        opacity: 0;
+        transform: translateX(-4px);
+        transition: all 0.2s ease;
+        padding-top: 2px;
+        flex-shrink: 0;
+    }
+
+    /* Footer */
+    .footer {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid #e0ddd8;
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        color: #bbb;
+    }
+
+    .footer span {
+        color: #999;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+        .container { padding: 28px 20px 40px; }
+        .header { flex-direction: column; gap: 8px; }
+        .header-left { gap: 12px; }
+        .header h1 { font-size: 28px; }
+        .columns { grid-template-columns: 1fr; gap: 0; }
+        .column:first-child { border-right: none; padding-right: 0; }
+        .tab { padding: 12px 18px; font-size: 12px; }
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-left">
+                <span class="header-label">Daily Intelligence</span>
+                <h1>Hi Caso, here is your AI Morning Brief</h1>
+            </div>
+            <div class="header-date">Friday, April 17, 2026 &middot; <span>08:04 AM PST</span></div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('general')">
+                AI News <span class="tab-count">10</span>
+            </div>
+            <div class="tab" onclick="switchTab('art')">
+                AI Art &amp; Gen <span class="tab-count">10</span>
+            </div>
+            <div class="tab" onclick="switchTab('tools')">
+                New AI Tools <span class="tab-count">10</span>
+            </div>
+        </div>
+
+        <div id="tab-general" class="tab-content active">
+            <div class="columns">
+                <div class="column">
+                <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxQRGlobFlPSzBlUElzdi1Cd0VUWWlic1ZYUklOYVk5YXRYdlhyRDQ2TUNDQ0xWeGFJcWJ5emswX3JyUlpHREMyd21PbUZsaHRXRi1EYnBJM0thM2otM0dJSE1NSjlTRk1NOE91Q0hjWG1LUTR3aWI5QmNjamNoTV8zOVJfTnFvQzJKNzRzaUV4Y2hFQTc5?oc=5" target="_blank" class="card">
+                    <div class="card-rank">01</div>
+                    <div class="card-body">
+                        <h2>W&M faculty join innovative artificial intelligence network</h2>
+                        <p class="desc">W&M faculty join innovative artificial intelligence network  W&M News</p>
+                        <div class="meta">
+                            <span class="source">W&M News</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxOclpZWEh4QXNnSXFvd3NQbTZxUlFfYkhyT18yWC1TMUNsRXhEWjhPXzVPTWtIVnVPaTlWbFFIaFExbFJEN3gtT2xyV0NwZ3h6LVZ5VEZzZF9wb21rWm5GZmMyTl9nZktPeHJnRVZnZlhMcHNudnZOQjE0bXp0QmVQSVBhVGJUclFXUU9XbktuT2lRa25ldzNoX0x3?oc=5" target="_blank" class="card">
+                    <div class="card-rank">02</div>
+                    <div class="card-body">
+                        <h2>NEA explores regulatory use of artificial intelligence</h2>
+                        <p class="desc">NEA explores regulatory use of artificial intelligence  Nuclear Energy Agency (NEA)</p>
+                        <div class="meta">
+                            <span class="source">Nuclear Energy Agency (NEA)</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNMm1ETlJFb2kzeXV3MlVxUWVUR21qdTQ1eDlwVE96aTJtUTVRd0hNVU9DNnNlWmxIR3Y4R3RIUlMtb2FEeURjbXkxM2lvWUp6SlFKZ0JKZW5UR3VwTkpnQzlNYXJ3ZWl1ZnZyYlM3SmNBeDF1UnY0Tlg5NDc5ZlFPbWkzUWt0WThlRlBBTEpIZ05FQWcxM0xkbGo2OFN3MmR2U2VKUQ?oc=5" target="_blank" class="card">
+                    <div class="card-rank">03</div>
+                    <div class="card-body">
+                        <h2>Doctoral student uses machine learning to transform gene therapy</h2>
+                        <p class="desc">Doctoral student uses machine learning to transform gene therapy  The University of North Carolina at Chapel Hill</p>
+                        <div class="meta">
+                            <span class="source">The University of North Carolina at Chapel Hill</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxPSG9HZFc5aVpwU2NTd0dFbUstbWtRNlJtcE11bFhjQ2tNZkllNnlKaHk5MllYV1Bqd3Zqak9hTC13ODRSU2hLdXVrdFQ2UUZCLUkxNkJGenlFS042S1VfNXdiTm10Z0lDRGU1TXlZUDR1M1RGRUdlZjZKcUprVVgzdVpJNmJhQ1V0VF95SldJYjNORl9rY2RkNFQ2Y1JROFFSRHFiWHdB?oc=5" target="_blank" class="card">
+                    <div class="card-rank">04</div>
+                    <div class="card-body">
+                        <h2>News - NSWCPD Applies AI and Machine Learning to Predictive Machinery Health</h2>
+                        <p class="desc">News - NSWCPD Applies AI and Machine Learning to Predictive Machinery Health  DVIDS</p>
+                        <div class="meta">
+                            <span class="source">DVIDS</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxQRXFBQVdZS0xvZTFiVUFMTmtnWmJZWXFTTjBSQ240SmR5eG9iZmpGZ01tUTFMd0IyNjdERWZ3WmstWGVvUXJyVjJvdEt6eEFaYnBEZG9MSGh0N0dPYkJfMzZ1UlBJcVdRN2NRWmZIRGxvY2tDMUZmalpCWDhZcU45bGFUZ0lGelF1bjdKV2t1SDB5LWhMOExZakttV1ljOUtVV3p5M2xtcktVN1p1djYxYVg0V3d1WEdBbFdFSg?oc=5" target="_blank" class="card">
+                    <div class="card-rank">05</div>
+                    <div class="card-body">
+                        <h2>Artificial Intelligence and the End of the World</h2>
+                        <p class="desc">Artificial Intelligence and the End of the World  Adventist Review</p>
+                        <div class="meta">
+                            <span class="source">Adventist Review</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a></div>
+                <div class="column">
+                <a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxOV196LXZQWk9OSGYtbmNkZUQxbDVQdXhkUm1qeVRfRVYtcTZfNExSX1prakdJSnRSZ2NpZkpYbmVSbmZ4cko4VGlVQ3lDbHBYQ3RGcFBvdUVSNzhNN3ZTWHcxeUFPTFZ4SHBWdS0yQjhwVDhneVBpd2x6RFZFc3c4OE1qZGVqRHRMQUNXWE9KcGFrUGZpcjJxS0doMXVibFVrdC1YbEJ1NFlEZF9maUxQUWVVUmhnOGhMUWU3dW9ZSE8wdXQtTVFUZjRaaEVybFpEbERncVpaVQ?oc=5" target="_blank" class="card">
+                    <div class="card-rank">06</div>
+                    <div class="card-body">
+                        <h2>Generating Excellence: Air Combat Command operations directorate activates new AI Integrat</h2>
+                        <p class="desc">Generating Excellence: Air Combat Command operations directorate activates new AI Integrat  acc.af.mil</p>
+                        <div class="meta">
+                            <span class="source">acc.af.mil</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiSkFVX3lxTE5uUGIzcFRTdFZwdkxZTnpHdUpfVmhCQ21iczlSQjJrMnlSa19sYzB4S2JuVC1wSWo1UFhRWnlpVWtrb0NIN1RmS2Nn?oc=5" target="_blank" class="card">
+                    <div class="card-rank">07</div>
+                    <div class="card-body">
+                        <h2>Forbes 2026 AI 50 List | Top Artificial Intelligence Companies</h2>
+                        <p class="desc">Forbes 2026 AI 50 List | Top Artificial Intelligence Companies  Forbes</p>
+                        <div class="meta">
+                            <span class="source">Forbes</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxQRlNtaWllc3dDQlV2ZTFtdlFqcWtIZlJpVENZNVpua09TdU9GamlGR2RaeXhGcFJmclQ2cklKbjlHT1NNZnNkam1tbVBjVTI0Mk45OXctZkhjVWJNR0xuenN4MmVlM2cxc0xTREQtdC01QjNkS05uWWdabFg0VHJ1SGpUOGRpR0t4SDlzUURlRnk4cjNENU83VDNTUjE4blQydE9FdVVFbFRWUWsySndUTtIBtgFBVV95cUxONVJzYmFOXzZmV2VBR0lEODJtWVQ3ckd4NlhSc3R6VHRtd0pUSWhnLWVpWmxLb3RjLU1EbWxULUxXZEtubmo0LXFEU2J2aXRfRVNxQzBySGpOM3JUX1lXWmVwNHdaLU0zelF5QkpXMmd6YS1QU0NuT3lSbS1yQmhLY3dwUTJpeGducVVISHFCNDNHWGR3R1Q2WVU5c2NncXR4c0NEZktrS0ZvdC1mMDV0VkFuRWg5Zw?oc=5" target="_blank" class="card">
+                    <div class="card-rank">08</div>
+                    <div class="card-body">
+                        <h2>Tennessee cracks down on artificial intelligence mental health claims</h2>
+                        <p class="desc">Tennessee cracks down on artificial intelligence mental health claims  WKRN News 2</p>
+                        <div class="meta">
+                            <span class="source">WKRN News 2</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTFBwamphNW9tTXJDQkNKQkpNME1RRnc1Z0VFRE9oZVBWWGdhVGVUQ09Vb3A0ejBuVVBjZDItQmRRd3FwcFJuVU9MWkRQZzZ4alJKN1Y0VXhDVFlWTHljdE1JQw?oc=5" target="_blank" class="card">
+                    <div class="card-rank">09</div>
+                    <div class="card-body">
+                        <h2>The future of data centers and AI might surprise you</h2>
+                        <p class="desc">The future of data centers and AI might surprise you  VCU News</p>
+                        <div class="meta">
+                            <span class="source">VCU News</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxNb051YmNmYzRaLVlXbkwxLWZlTG9hU196Z0ZIdm5MYjNUQUFqR3M0NVFrc1Awb28xMEI4RU9ZTElyTHR5Mi1sRzg3eHZlaFlHT21mY0ZXRkVDcVpURUhheERsQ1N6ZG5GemlteGJuTEY3Sk5EcVZsTjJoU05RcS1JaUU1bnRRLXMyVlNsaVBfSkl0MXZDS1hfZ3ZIS3duWmluTTh4YWdzWDh3dTVfWmt6dHVRNjc2SVRocjVDbzJB?oc=5" target="_blank" class="card">
+                    <div class="card-rank">10</div>
+                    <div class="card-body">
+                        <h2>Balancing Artificial Intelligence With Human Decisions</h2>
+                        <p class="desc">Balancing Artificial Intelligence With Human Decisions  Anesthesiology News</p>
+                        <div class="meta">
+                            <span class="source">Anesthesiology News</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a></div>
+            </div>
+        </div>
+
+        <div id="tab-art" class="tab-content">
+            <div class="columns">
+                <div class="column">
+                <a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxQVWhma3hybjgtcURtcWVScmd5eWFEOGlPMFlNSzdMOEo3MGwzdkNDaWhvc001VlVpMWNzd3hoQTVldEVpWkdIN3Y5TFdKNDVmbVlzTlV3V2ZNV05fZzYtcGJ0ekpjS2l6X3lqNVRULW5BeE5EeU1TV0p4SFBpZVNybmpVNGVGb1XSAYcBQVVfeXFMUFVoZmt4cm44LXFEbXFlUnJneXlhRDhpTzBZTUs3TDhKNzBsM3ZDQ2lob3NNNVZVaTFjc3d4aEE1ZXRFaVpHSDd2OUxXSjQ1Zm1Zc05Vd1dmTVdOX2c2LXBidHpKY0tpel95ajVUVC1uQXhORHlNU1dKeEhQaWVTcm5qVTRlRm9V?oc=5" target="_blank" class="card">
+                    <div class="card-rank">01</div>
+                    <div class="card-body">
+                        <h2>Opinion | AI ‘Art’ doesn’t exist</h2>
+                        <p class="desc">Opinion | AI ‘Art’ doesn’t exist  The Pitt News</p>
+                        <div class="meta">
+                            <span class="source">The Pitt News</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE5FcGFuTEx3QkUxSnREdE9SbXNpOHZOTFg4V0JHejh2b2F0SlpkZnlvcWEzeEdIWmlKNldsT1pvWDdrU25fS01nUFYtXzhqTnBmaFJSZ3FRRWQyRklXOXQyT3ZJNmFQa1F2eE8wSmI5aWtwNEU?oc=5" target="_blank" class="card">
+                    <div class="card-rank">02</div>
+                    <div class="card-body">
+                        <h2>At Berklee, aspiring composers worry AI threatens their future</h2>
+                        <p class="desc">At Berklee, aspiring composers worry AI threatens their future  WBUR</p>
+                        <div class="meta">
+                            <span class="source">WBUR</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxPSlNGZGpMa3RnT25ST21UclF2Y1JjSlNKUW8xay1GZVlDeUNxX0V3Z3NZY1JEMEJZZjRkT24tcmtjTlA0WnJxZ05fYU51eGkzQlkwLURoYTM0Q2FZYnRJQnZ4OTNCWS1JR0lhdDZrUVRod3VZdzhnZXVrSnBiUThrb1ZGajVhcjdTcGl5TC1rNHNDWHRJa1N4d1VvNDlrOVpVN1lNd3FsQUxuMGhZYXBJc0N0Y2tIbk0?oc=5" target="_blank" class="card">
+                    <div class="card-rank">03</div>
+                    <div class="card-body">
+                        <h2>Owlbear goes hard on Dungeons & Dragons, the abomination of AI art, and metal in the 21st century</h2>
+                        <p class="desc">Owlbear goes hard on Dungeons & Dragons, the abomination of AI art, and metal in the 21st century  The Georgia Straight</p>
+                        <div class="meta">
+                            <span class="source">The Georgia Straight</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxQOGtXWEtGWWt5aEViaEdPMk9TTm5SeFgwdVhFN1RBM09kd2trYjY1SVkxa25KSUozWTZFTmU3VHRucmY1Q3JpdllzVXc5SnVnaGN2YUo4VURYYWNSTW4yTDJWX3IwZmI5UlMtTElOSnlRa1RGOXFMYWhYajkwc05NWnlXWEMwMjdCZzRfRnlNREhQY1gzNWFlMEJXRjQtV2gydU8xdHd3eHFnQlU5YlY5eDdoSQ?oc=5" target="_blank" class="card">
+                    <div class="card-rank">04</div>
+                    <div class="card-body">
+                        <h2>Panic won't release Playdate titles that use certain forms of generative AI</h2>
+                        <p class="desc">Panic won't release Playdate titles that use certain forms of generative AI  Game Developer</p>
+                        <div class="meta">
+                            <span class="source">Game Developer</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxORE1UY0FlcUhtQVhSM0xIX19yYTFqdHNvdVZBUHplM2tDeGl2UkR5YTg4WVVzRS1wd1ZXTHVVMFJicVh5bU4wc3ViYTZSdFpUalJKdFdKcmFfRHVtcDB5dGhvZ3p4dE91SzJPUFlhR2d1RDhxaEpHTVVaTURnd1AyOUdhcGdNOXNDWFE?oc=5" target="_blank" class="card">
+                    <div class="card-rank">05</div>
+                    <div class="card-body">
+                        <h2>The Bionic Awards shifted my view on AI filmmaking</h2>
+                        <p class="desc">The Bionic Awards shifted my view on AI filmmaking  Creative Bloq</p>
+                        <div class="meta">
+                            <span class="source">Creative Bloq</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a></div>
+                <div class="column">
+                <a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE02RExlaTZabFU1cFYzeW5fSTNHTkR0X1cwSk1XNTBNbWhxQkVRQS1TTVlQTExIZXhUY2szTG84MUFJVDZHMTdraDdieHR3Z3A0dThEdHZ1ZTd6WGNrSGRhZ184d1lDdGs5c09fOFZ4THlKQno0MkhiQUFB?oc=5" target="_blank" class="card">
+                    <div class="card-rank">06</div>
+                    <div class="card-body">
+                        <h2>The art of photographic deception Reviews</h2>
+                        <p class="desc">The art of photographic deception Reviews  Engelsberg Ideas</p>
+                        <div class="meta">
+                            <span class="source">Engelsberg Ideas</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxOMkwwdDd1dVQtN2hUa1d1SGRPVGJxTGpJMzN4cWRrRjlEenBHQlhFY2xEN2V5RGh1UFhodTlYc0JTdmhCekV5X3hkdkY0OFFfNXZiaFBMVkJ3R0h0REtReXV1QVVjN2JUdEZQUlpPVC1vdXAxbEtSWUN2ZXZPRXlldU16WTdXdmxHNDhmanY4NjgwUQ?oc=5" target="_blank" class="card">
+                    <div class="card-rank">07</div>
+                    <div class="card-body">
+                        <h2>Tech art students navigate AI integration</h2>
+                        <p class="desc">Tech art students navigate AI integration  The Daily Toreador</p>
+                        <div class="meta">
+                            <span class="source">The Daily Toreador</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE5ibUNnZWFPbkVsOTNlX0NSOFJQcjBZLTJrQTZDVWc5ek94dkFxOUhBMzVGcDRaWnB5NDI5aDh2ZjhfdlV5dzU1clFfVzBXemZGblQyTi15UllLT0tFdDM0OWt4NTRVa0YtNDRZYg?oc=5" target="_blank" class="card">
+                    <div class="card-rank">08</div>
+                    <div class="card-body">
+                        <h2>The Death of the Artist? Why AI is Actually the New Renaissance</h2>
+                        <p class="desc">The Death of the Artist? Why AI is Actually the New Renaissance  Unite.AI</p>
+                        <div class="meta">
+                            <span class="source">Unite.AI</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMioAJBVV95cUxNdXhOS0FRQUlnRkhfWnMyV3RDQ0VSaWRuc2ZvVmlnN2pfVkRKeG5KWVY1V3J1OThkeDdUVEJWN3hYNl85U0lObGREVS15dGZwazZOZVNXa2hvMjVFWkJjU0JYNXdZSmZDS25YU3lwUENVRXh3UzhPWnIzMFh3U2VYaTJ1SGFPSVU4b0wxZVdaY2NpTEJkQzg0MjhfTGN3WVpxdGNYdHZJOGNjT2FWaHMyY1hldTdZN1lBMmVadXdKdjZGLTlaLUJDOW1oT3ZmU2otQS0xWWRtZHlWY2d3S2RZSVI3WVh0M2kxa0x0US05eVZuN0UwMXNocnhSRHgzazdoNFR3OFBYT3ZudFdRaEk4ZWVBRFg4a05Mel9kZnBQRE4?oc=5" target="_blank" class="card">
+                    <div class="card-rank">09</div>
+                    <div class="card-body">
+                        <h2>Fallout’s creator is optimistic about the future of generative AI in the games industry — but I’m not so sure</h2>
+                        <p class="desc">Fallout’s creator is optimistic about the future of generative AI in the games industry — but I’m not so sure  TechRadar</p>
+                        <div class="meta">
+                            <span class="source">TechRadar</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTFBvLVNTS1VRTXZTZGFtRHM1TDZheWg3VnNhTVdTb0trd2ZfR0lXS3k1X3BUZ2dVeTBvZDNfdkdCazFwRzdhNXRPVkQyU1lpaUNXV1drY1JJWGFvMVFMYUFaU0FEb9IBaEFVX3lxTFBoY09lcTJxZ1RESXBXcGJtSE9aeFROVXpCbHhDVXppeEN4bF83eTN3QUMtellWbEJtZDNNMFp3WFlIU29jVGlRZktISlU3aEJlLTYtLUhXTm9uTmlOVEtNbDcweS1UdUZs?oc=5" target="_blank" class="card">
+                    <div class="card-rank">10</div>
+                    <div class="card-body">
+                        <h2>Image Generation Tools</h2>
+                        <p class="desc">Image Generation Tools  Trend Hunter</p>
+                        <div class="meta">
+                            <span class="source">Trend Hunter</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a></div>
+            </div>
+        </div>
+
+        <div id="tab-tools" class="tab-content">
+            <div class="columns">
+                <div class="column">
+                <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxNYjBMYjhYdW1MRklSZGdodFBNRE1SNDlWNnl4RTNZRnY3aEdUUHZyUVRlTkFqQXpkcVRzUFNGUEs5TDRXeXl5MDk2eWRNNXVBRHN6N1FQSGVXbFkzb0hEYlAydkpvUFNmcDlrYVRzbkF3OHljYkVZeFdkSU03RGhuaQ?oc=5" target="_blank" class="card">
+                    <div class="card-rank">01</div>
+                    <div class="card-body">
+                        <h2>Canva relaunches as AI-first platform with new agentic tools</h2>
+                        <p class="desc">Canva relaunches as AI-first platform with new agentic tools  qz.com</p>
+                        <div class="meta">
+                            <span class="source">qz.com</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxPLTZuZWJRTEpYYkRua2lVeHpiYVo4WHowLXlhU2hkLVpTcU5XSHBKRG1Qam1KZWhMVWowYzRwNU9BV2hCNFRqWVg0U2tvQ1BKNExmUmV0VHh5UGR3QVh5azJNQmQwRTVJSEVqbTJDeWxsMVpibHhpUzVjdEV1SUhIblRUWVZhVEVk?oc=5" target="_blank" class="card">
+                    <div class="card-rank">02</div>
+                    <div class="card-body">
+                        <h2>Bringing AI-driven protein-design tools to biologists everywhere</h2>
+                        <p class="desc">Bringing AI-driven protein-design tools to biologists everywhere  MIT News</p>
+                        <div class="meta">
+                            <span class="source">MIT News</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxOcktIaGxaMlE4TGdiekR2Q3kzUHdGcURsbFYydS1FWVIzdzJmVEpfM2hoRzNhRzJoVlhkSjhRaHVteElSZFR6TFNJU01KMjdOdWxnNWNtNVdYWlFRVTNNQmd1N01pa0ptQkNxT09JajVLZnM1VGhlaXhCakhpbHYydlJYRWxJLTRuX3Vv?oc=5" target="_blank" class="card">
+                    <div class="card-rank">03</div>
+                    <div class="card-body">
+                        <h2>What makes Cochrane’s new AI study innovative?</h2>
+                        <p class="desc">What makes Cochrane’s new AI study innovative?  Cochrane Collaboration</p>
+                        <div class="meta">
+                            <span class="source">Cochrane Collaboration</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxNU0tmM015VERLN3EyOXQ1S2VDM2h1aGdzZUpELWc5LTZhUl8tS01zU0NLZTlhQ2J4MTFzVFh3TGVKY09yRWM4akN1cEpYSUpqUkx0cy00WEltUUtBTnZCTGJ1Y0tqMVlBSnV6RlpmNWV6WV9BZEFZUUhVQmJXcGJiSFl1S1VyWjdsekJfVFlTTU1NQThzZURsbDEtS2U4VVVZTTMwY2JpbGx6SmxJWDNiOGVSc3paZFhYUHg5WG5nR1VsT1kyVVpyMmhDQi1qam5SVmlFMm5R?oc=5" target="_blank" class="card">
+                    <div class="card-rank">04</div>
+                    <div class="card-body">
+                        <h2>Anthropic just launched Claude Design, an AI tool that turns prompts into prototypes and challenges Figma</h2>
+                        <p class="desc">Anthropic just launched Claude Design, an AI tool that turns prompts into prototypes and challenges Figma  VentureBeat</p>
+                        <div class="meta">
+                            <span class="source">VentureBeat</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMi-gFBVV95cUxNVlNuaGo2bXNhUDctMmM2WmhWWVdEelFGbS1tRlhyZ21NcVF4Z3c2YmR4YkxIRThtY3JkNE9SdVB1RThTRGVpTF91UE1SWEkyalNRUGE5N280c05rTG1ZZU5CR1pTd0lhRnBTWFpHeXg1RkVoXzdTNHJKWm5qdVp5R2Zld25Mbmpud3RKd044aldHbUxtV0kwd2s4UzBCbjhZVTViSWVZSmlKZmxRRGxGTUxkVm1OZDN4VzlaNTFFZkRBeFNjNjFFX1JIVEF5Vk1kNlIzMzZmOTN0NmxsUWNMN2k0YUZ6WnlvYThORHZIYThKSnNBVHk3U0lR?oc=5" target="_blank" class="card">
+                    <div class="card-rank">05</div>
+                    <div class="card-body">
+                        <h2>Anthropic Debuts Claude Design for Building Marketing Assets Decks, and UIs</h2>
+                        <p class="desc">Anthropic Debuts Claude Design for Building Marketing Assets Decks, and UIs  ADWEEK</p>
+                        <div class="meta">
+                            <span class="source">ADWEEK</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a></div>
+                <div class="column">
+                <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxNbHVGNENTZHVLaXlRVjA5a093ZE14eVhtaVpZNkpNaUZrb2tZNHBPSkl1TUFZR0JnRWtCcEhSQW1zV3QycFRUMXd4Q3RzVlZSNGxmTFQwNW9UUGc1VUdUSG9BY01la1ZFT2UyRmdxdXhUdGtzSDBZa0tpVElUWFlja2drS1dGRFFtYnc?oc=5" target="_blank" class="card">
+                    <div class="card-rank">06</div>
+                    <div class="card-body">
+                        <h2>New Agentic Tools from Canva Transform Creative Design</h2>
+                        <p class="desc">New Agentic Tools from Canva Transform Creative Design  AI Magazine</p>
+                        <div class="meta">
+                            <span class="source">AI Magazine</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNWkdmZF9oT0hUdXV1SW0wUHpDc01uX0FfaWVFTG81cF9rckk1OF9EbTVTSWZFekdKa3p5WlJZVDZjTTdfLTlzUV9URTVxM3VuWE4xYlpEV0ROX1MxTzFtNjQ5SlBNTkY1RHlXVU5lV241YkFXUWdlRlBJTUxpajNmcGYydl9DSEFXZWdhYXNOTTdoZ3B2ZmxBVElNMVJ0YjV2eXNkeg?oc=5" target="_blank" class="card">
+                    <div class="card-rank">07</div>
+                    <div class="card-body">
+                        <h2>How GM’s designers use AI to accelerate their creative vision</h2>
+                        <p class="desc">How GM’s designers use AI to accelerate their creative vision  General Motors</p>
+                        <div class="meta">
+                            <span class="source">General Motors</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMimAJBVV95cUxOd0phMHFRbUxEVDBQWTBDcV8zWXZjdzNnaUV0ZndNbTJjWGVMU1puUXZvaWxmeDlYSzlHUzdnd29jWUNaVm5Wa01XSUtxWEVYOWd0a3B0WFcyY0N3czBwQ2I5VjBhODQ1eWRXc3BSZ29mbEN5QUFEYXNUamx4Q01ZSVVHckQtaDRSVFVwTWttRmRaOHNYV0xlRmRMaUlFQnFWeTkwZ0dUbjZSZmRFc2xXMFdqdmhQNk5DM0hhUWFndnQtRlowS1dDQ09DbVVxc2k2bUxKSmxRdDVfeUpFUG1yaWM0YnJSQ3FpeEtMTXF1TEdaT2gyc0NuNHFOTVptVGdnWjZLajBsSjZkZkx2dnBuYUNpZnBsdkN40gGeAkFVX3lxTFBOZHZyQVJZdXdFS2NTMVZxbW1FYlp2WGRaWk9ZaXBMcnByZnd3Y3lsSXdrZXJxYTdrNUY2VE1IOTdwdXhSOU9uTlVyUlEzQW03V3pUUmJ6S0VOTU5mWkotN1J2SnRLU3QxWng1RFYweDdyYmk3UDZrVGo2dkRJbzVWaC16UU9tazk2YnlqUVJ6OFRBY1h5Nm03NUtlOWhTbjZvRHlKTnZFdnFDR3JyNmpNT2V0eDhnVmRucGpzVWlBWWNMaXlpajY0MkNEdENrVnRSMmEzeXhPc2Z5QkFseVhuS2dkeXZnY2ptRkhSZ0pjaDNyR2h4OWV2MDhPeFo0eXF3ZU8zRmpsaTg5aDk0eUdKaExEYTlaVFRydk5LUWc?oc=5" target="_blank" class="card">
+                    <div class="card-rank">08</div>
+                    <div class="card-body">
+                        <h2>Canva unveils new platform, transitions to ‘AI platform with design tools’ from ‘design platform with AI t</h2>
+                        <p class="desc">Canva unveils new platform, transitions to ‘AI platform with design tools’ from ‘design platform with AI t  The Economic Times</p>
+                        <div class="meta">
+                            <span class="source">The Economic Times</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxNWTA1eS15UW1xMGFaTVMyS19fc0xwV3FtUFptZXp4RGxnTmFNTVNxTW5hRjByQ1I2dHozVG1WU2ZjeXlnMlJaNVpvenFMRE5nY1Y1aGxMNGpFMUU1TTdCZ1laTDlmTG9oU1l3Z21qdTZxWGJpcUV2QlZYN1p0UDFnOG9jdXF1OGNKbFE?oc=5" target="_blank" class="card">
+                    <div class="card-rank">09</div>
+                    <div class="card-body">
+                        <h2>Amazon's AI boom is creating a mess of duplicate tools and data inside the company</h2>
+                        <p class="desc">Amazon's AI boom is creating a mess of duplicate tools and data inside the company  Business Insider</p>
+                        <div class="meta">
+                            <span class="source">Business Insider</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiygFBVV95cUxNbXZacEdfRE9kRlFzdDZjeERLQ1VvWXdmRERLQ1lyNVZaSWpfeXpKRkJhLXU4ckI1ZkNhQ3FqODBDeDF5RC0wd3NMaU0ydlN3eEkya2xfTHJnRHNLQ3dJTjY2c3pLYjlrNEREMUNfRDBYYlVBSHU3c1M3TVpNYW1taWh2WDZJei13MUprOGJjTTZvZGRja0h4aERFNGVPYzl4MURiV05sNHdCMGRJdTI5RE5KUzBseVNIWGlhcS1tT2hJckZLWk5pVkNR?oc=5" target="_blank" class="card">
+                    <div class="card-rank">10</div>
+                    <div class="card-body">
+                        <h2>Roblox releases agentic AI tools for creators, promising ability to "build a game with a single prompt"</h2>
+                        <p class="desc">Roblox releases agentic AI tools for creators, promising ability to "build a game with a single prompt"  GamesIndustry.biz</p>
+                        <div class="meta">
+                            <span class="source">GamesIndustry.biz</span>
+                        </div>
+                    </div>
+                    <div class="card-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </div>
+                </a></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div>Curated automatically</div>
+            <div><span>Google News &middot; TechCrunch &middot; The Verge &middot; Ars Technica</span></div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+            const tabs = document.querySelectorAll('.tab');
+            if (tab === 'general') {
+                tabs[0].classList.add('active');
+                document.getElementById('tab-general').classList.add('active');
+            } else if (tab === 'art') {
+                tabs[1].classList.add('active');
+                document.getElementById('tab-art').classList.add('active');
+            } else if (tab === 'tools') {
+                tabs[2].classList.add('active');
+                document.getElementById('tab-tools').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
